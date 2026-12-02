@@ -1,0 +1,28 @@
+# Terraform/Terragrunt Plan im PR – aus agent-kit/ci kopieren nach .github/workflows/terraform-plan.yml
+# Prinzip: `plan` im PR, `apply` erst nach Merge auf main (via separatem Workflow + Environment-Protection).
+name: terraform-plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra/**"
+      - "terragrunt.hcl"
+
+permissions:
+  contents: read
+  pull-requests: write # für PR-Kommentar mit plan-Ausgabe
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        env: [dev, staging, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: gruntwork-io/setup-terragrunt@v2
+      - name: terragrunt plan ${{ matrix.env }}
+        working-directory: infra/envs/${{ matrix.env }}
+        run: terragrunt run plan -no-color -out=tfplan-${{ matrix.env }} || terragrunt plan -no-color

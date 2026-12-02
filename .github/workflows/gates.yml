@@ -1,0 +1,52 @@
+# CI-Gates (Pflicht-Checks für jeden PR) – aus agent-kit/ci kopieren nach .github/workflows/gates.yml
+# Deterministische Gates vor LLM-Review: Lint, Tests, Secret/SAST/IaC-Scans.
+name: gates
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff pytest httpx
+      - run: pip install -e . 2>/dev/null || pip install -r requirements.txt 2>/dev/null || true
+      - run: ruff check .
+      - run: ruff format --check . 2>/dev/null || true
+      - run: pytest -q
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks braucht volle History
+      - uses: gitleaks/gitleaks-action@v2
+        with:
+          config-path: agent-kit/policies/gitleaks.toml
+
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: semgrep/semgrep-action@v1
+        with:
+          config: agent-kit/policies/semgrep.yml
+
+  iac-scan:
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.changed_files, 'infra/') || contains(github.event.pull_request.changed_files, 'terragrunt')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra/
+          config_file: agent-kit/policies/checkov.yml

@@ -1,0 +1,3 @@
+[submodule "agent-kit"]
+	path = agent-kit
+	url = git@github.com:femonds/agent-kit.git

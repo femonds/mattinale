@@ -1,0 +1,9 @@
+# gitleaks-Konfiguration (Policy as Code)
+# Doku: https://github.com/gitleaks/gitleaks
+# Basis: default ruleset + projektspezifische Allowlist unten.
+
+[allowlist]
+  description = "Projekt-spezifische Ausnahmen – nur mit Begründung und Ticket-Referenz"
+  # Beispiel:
+  # paths = ['''tests/fixtures/''']
+  # regexes = ['''(?i)example[_-]?key''']

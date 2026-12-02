@@ -1,0 +1,12 @@
+# Checkov-Konfiguration für IaC-Scans (Terraform/Terragrunt)
+# Doku: https://www.checkov.io/
+# Aufruf im CI: checkov -d infra/ --config-file policies/checkov.yml
+
+framework: terraform
+output: cli
+compact: true
+soft-fail: false
+
+# Bekannte, begründete Ausnahmen pro Projekt eintragen:
+# skip-check:
+#   - CKV_AWS_ example  # Begründung + Ticket

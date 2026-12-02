@@ -1,0 +1,35 @@
+# LLM-Review-Agent im PR – aus agent-kit/ci kopieren nach .github/workflows/agent-review.yml
+# Startet Reviewer + Security Reviewer via LiteLLM-Gateway und postet JSON-Findings als PR-Kommentar.
+# Voraussetzung: LiteLLM-Gateway erreichbar (LITELLM_API_BASE), REVIEW_MODEL gesetzt.
+# LLM-Reviews sind Empfehlungen – Merge-Autorität bleibt beim Menschen.
+name: agent-review
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  llm-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Review via LiteLLM
+        env:
+          LITELLM_API_BASE: ${{ secrets.LITELLM_API_BASE }}
+          LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
+          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python agent-kit/ci/review_agent.py \
+            --pr ${{ github.event.pull_request.number }} \
+            --repo ${{ github.repository }} \
+            --roles reviewer,security-reviewer
