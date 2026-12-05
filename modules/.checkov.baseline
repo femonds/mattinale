@@ -1,0 +1,81 @@
+{
+    "failed_checks": [
+        {
+            "file": "/mattinale/database.tf",
+            "findings": [
+                {
+                    "resource": "aws_rds_cluster.this",
+                    "check_ids": [
+                        "CKV2_AWS_27",
+                        "CKV2_AWS_8",
+                        "CKV_AWS_139",
+                        "CKV_AWS_162",
+                        "CKV_AWS_313",
+                        "CKV_AWS_324",
+                        "CKV_AWS_327",
+                        "CKV_AWS_96"
+                    ]
+                },
+                {
+                    "resource": "aws_rds_cluster_instance.this",
+                    "check_ids": [
+                        "CKV_AWS_118",
+                        "CKV_AWS_226",
+                        "CKV_AWS_353"
+                    ]
+                }
+            ]
+        },
+        {
+            "file": "/mattinale/iam.tf",
+            "findings": [
+                {
+                    "resource": "aws_iam_policy_document.lambda",
+                    "check_ids": [
+                        "CKV_AWS_111",
+                        "CKV_AWS_356"
+                    ]
+                }
+            ]
+        },
+        {
+            "file": "/mattinale/lambda.tf",
+            "findings": [
+                {
+                    "resource": "aws_lambda_function.this",
+                    "check_ids": [
+                        "CKV_AWS_115",
+                        "CKV_AWS_116",
+                        "CKV_AWS_117",
+                        "CKV_AWS_173",
+                        "CKV_AWS_272",
+                        "CKV_AWS_50"
+                    ]
+                }
+            ]
+        },
+        {
+            "file": "/mattinale/scheduler.tf",
+            "findings": [
+                {
+                    "resource": "aws_scheduler_schedule.daily",
+                    "check_ids": [
+                        "CKV_AWS_297"
+                    ]
+                }
+            ]
+        },
+        {
+            "file": "/mattinale/secrets.tf",
+            "findings": [
+                {
+                    "resource": "aws_secretsmanager_secret.mistral_api_key",
+                    "check_ids": [
+                        "CKV2_AWS_57",
+                        "CKV_AWS_149"
+                    ]
+                }
+            ]
+        }
+    ]
+}

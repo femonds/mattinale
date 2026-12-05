@@ -1,0 +1,10 @@
+# Copy to .envrc (gitignored) and fill in. Loaded automatically by direnv,
+# or manually with `source .envrc`.
+
+export AWS_PROFILE=mattinale
+
+export MATTINALE_DIGEST_SENDER_EMAIL=digest@example.com
+export MATTINALE_DIGEST_RECIPIENT_EMAIL=me@example.com
+
+# Only needed for live/bootstrap/github-oidc
+export MATTINALE_GITHUB_REPOSITORY=owner/mattinale
