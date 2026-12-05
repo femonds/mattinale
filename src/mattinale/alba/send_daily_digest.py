@@ -1,13 +1,14 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from jinja2 import Environment, PackageLoader
+from jinja2 import Environment, PackageLoader, select_autoescape
 
 from mattinale.ports import MailSender, NewsletterStore
 
 _BERLIN = ZoneInfo("Europe/Berlin")
-_HTML = Environment(loader=PackageLoader("mattinale.alba"), autoescape=True)
-_TEXT = Environment(loader=PackageLoader("mattinale.alba"), autoescape=False)
+_TEMPLATES = Environment(
+    loader=PackageLoader("mattinale.alba"), autoescape=select_autoescape(["html"])
+)
 
 
 def send_daily_digest(
@@ -18,8 +19,8 @@ def send_daily_digest(
 
     mail_sender.send(
         f"News Übersicht {date} ({len(issues)})",
-        _HTML.get_template("digest.html").render(issues=issues),
-        _TEXT.get_template("digest.txt").render(issues=issues),
+        _TEMPLATES.get_template("digest.html").render(issues=issues),
+        _TEMPLATES.get_template("digest.txt").render(issues=issues),
     )
 
     if issues:
