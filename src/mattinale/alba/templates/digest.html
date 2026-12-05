@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<body style="font-family: sans-serif; line-height: 1.5; max-width: 40em; margin: 0 auto; padding: 1em; color: #222;">
+{% for issue in issues %}
+<section style="margin-bottom: 2em;">
+  <p style="margin: 0; color: #666; font-size: 0.9em;">{{ issue.sender }}</p>
+  <h2 style="margin: 0.2em 0 0.5em;">
+    {%- if issue.web_url %}<a href="{{ issue.web_url }}" style="color: #0645ad;">{{ issue.summary.title }}</a>
+    {%- else %}{{ issue.summary.title }}{% endif -%}
+  </h2>
+  <p>{{ issue.summary.summary }}</p>
+  <ul>
+    {% for insight in issue.summary.key_insights %}
+    <li>
+      {%- if insight.url %}<a href="{{ insight.url }}" style="color: #0645ad;">{{ insight.text }}</a>
+      {%- else %}{{ insight.text }}{% endif -%}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p>Heute sind keine Newsletter eingegangen. Hab einen schönen Tag!</p>
+{% endfor %}
+</body>
+</html>

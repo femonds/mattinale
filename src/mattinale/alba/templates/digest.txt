@@ -1,0 +1,15 @@
+{% for issue in issues -%}
+{{ issue.sender }}
+{{ issue.summary.title }}
+{% if issue.web_url %}{{ issue.web_url }}
+{% endif %}
+{{ issue.summary.summary }}
+
+{% for insight in issue.summary.key_insights -%}
+- {{ insight.text }}{% if insight.url %}
+  {{ insight.url }}{% endif %}
+{% endfor %}
+
+{% else -%}
+Heute sind keine Newsletter eingegangen. Hab einen schönen Tag!
+{% endfor %}

@@ -1,0 +1,25 @@
+From: Cloud Weekly <news@cloudweekly.example>
+To: digest@newsletter.example
+Subject: Cloud Weekly #42: Serverless databases
+Date: Thu, 22 Oct 2026 08:15:00 +0000
+Message-ID: <issue-42@cloudweekly.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+<head><style>body { font-family: sans-serif; }</style></head>
+<body>
+<table><tr><td>
+<h1>Cloud Weekly #42</h1>
+<p>This week we look at serverless databases that scale to zero.</p>
+<h2><a href="https://cloudweekly.example/articles/aurora-scale-to-zero">Aurora Serverless v2 now pauses</a></h2>
+<p>Aurora can pause when idle, which cuts the cost of hobby projects to almost nothing.</p>
+<h2><a href="https://cloudweekly.example/articles/data-api">Talking to Postgres over HTTPS</a></h2>
+<p>The RDS Data API removes the need for VPC wiring in Lambda functions.</p>
+<h2><a href="https://cloudweekly.example/articles/cold-starts">Measuring cold starts</a></h2>
+<p>A resumed database adds roughly fifteen seconds to the first query.</p>
+</td></tr></table>
+</body>
+</html>
